@@ -1,6 +1,9 @@
+// require("dotenv").config();
+import "dotenv/config";
 import express from "express";
 
 const app = express();
+const port = process.env.PORT || 4000;
 
 // app.get("/", (req, res) => {
 //   res.send("Hello");
@@ -81,7 +84,6 @@ app.delete("/teas/:id", (req, res) => {
   return res.status(205).send("deleted");
 });
 
-const port = 5000;
 app.listen(port, () => {
   console.log(`Server is running at port: ${port}...`);
 });
